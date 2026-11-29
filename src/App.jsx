@@ -424,7 +424,7 @@ export default function App() {
           </span>
 
           <p className="text-xs text-sonar-muted dark:text-gray-400">
-            © 2026 SONAR. Proyecto ficticio de diseño web.
+            © 2026 SONAR.
           </p>
 
           {/* ENLACES DECORATIVOS */}
