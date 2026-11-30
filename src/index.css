@@ -2,32 +2,34 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Sistema de diseño SONAR */
 @theme {
-  /* Colores de marca */
   --color-sonar-purple: #7952e8;
   --color-sonar-purple-dark: #6340c5;
   --color-sonar-lavender: #e9e1f7;
 
-  /* Fondos */
   --color-sonar-background: #faf9fc;
   --color-sonar-surface: #ffffff;
   --color-sonar-surface-soft: #f3eff9;
 
-  /* Textos */
   --color-sonar-text: #211a35;
   --color-sonar-muted: #77717f;
-
-  /* Bordes */
   --color-sonar-border: #eae6ef;
 
-  /* Tipografía */
+  --color-sonar-dark-background: #17141f;
+  --color-sonar-dark-surface: #211d2b;
+  --color-sonar-dark-surface-soft: #2b2538;
+  --color-sonar-dark-card: #24202e;
+  --color-sonar-dark-text: #f4f0fa;
+  --color-sonar-dark-muted: #b8b0c7;
+  --color-sonar-dark-border: #3b3448;
+
   --font-display: "Inter", "Arial", sans-serif;
 
-  /* Sombras */
   --shadow-product: 0 24px 70px rgb(65 39 105 / 14%);
 
-  /* Animación de entrada */
   --animate-fade-up: fade-up 0.8s ease-out both;
+  --animate-fade-up-delayed: fade-up 0.8s ease-out 0.15s both;
 
   @keyframes fade-up {
     from {
@@ -42,7 +44,37 @@
   }
 }
 
-/* Tema oscuro */
+/* Variables del tema claro */
+:root {
+  color-scheme: light;
+
+  --sonar-background: var(--color-sonar-background);
+  --sonar-surface: var(--color-sonar-surface);
+  --sonar-surface-soft: var(--color-sonar-surface-soft);
+
+  --sonar-text: var(--color-sonar-text);
+  --sonar-muted: var(--color-sonar-muted);
+  --sonar-border: var(--color-sonar-border);
+
+  --sonar-accent: var(--color-sonar-purple);
+}
+
+/* Variables del tema oscuro */
+.dark {
+  color-scheme: dark;
+
+  --sonar-background: var(--color-sonar-dark-background);
+  --sonar-surface: var(--color-sonar-dark-surface);
+  --sonar-surface-soft: var(--color-sonar-dark-surface-soft);
+
+  --sonar-text: var(--color-sonar-dark-text);
+  --sonar-muted: var(--color-sonar-dark-muted);
+  --sonar-border: var(--color-sonar-dark-border);
+
+  --sonar-accent: #a78bfa;
+}
+
+/* Estilos generales */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -50,9 +82,13 @@
 
   body {
     min-width: 320px;
+    margin: 0;
     font-family: var(--font-display);
-    background-color: var(--color-sonar-background);
-    color: var(--color-sonar-text);
+    background-color: var(--sonar-background);
+    color: var(--sonar-text);
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
   }
 
   button {
@@ -62,5 +98,10 @@
   ::selection {
     background-color: var(--color-sonar-lavender);
     color: var(--color-sonar-text);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
   }
 }
